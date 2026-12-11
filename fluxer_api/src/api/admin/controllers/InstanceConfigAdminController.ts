@@ -879,6 +879,8 @@ const INSTANCE_CONFIG_SECTION_APPLIERS = {
 							premium_page_color: readOptionalField(appPublic.branding, 'premium_page_color'),
 							custom_css: readOptionalField(appPublic.branding, 'custom_css'),
 							upload_limit_message: readOptionalField(appPublic.branding, 'upload_limit_message'),
+							seo_title: readOptionalField(appPublic.branding, 'seo_title'),
+							seo_description: readOptionalField(appPublic.branding, 'seo_description'),
 							trusted_domains: readTrustedDomains(appPublic.branding),
 						})
 					: undefined,

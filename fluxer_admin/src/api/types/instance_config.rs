@@ -508,6 +508,10 @@ pub struct AppBrandingConfigResponse {
     #[serde(default)]
     pub upload_limit_message: Option<String>,
     #[serde(default)]
+    pub seo_title: Option<String>,
+    #[serde(default)]
+    pub seo_description: Option<String>,
+    #[serde(default)]
     pub trusted_domains: Vec<String>,
 }
 
@@ -534,6 +538,8 @@ impl Default for AppBrandingConfigResponse {
             premium_showcase_upload_url: None,
             custom_css: None,
             upload_limit_message: None,
+            seo_title: None,
+            seo_description: None,
             trusted_domains: Vec::new(),
         }
     }
@@ -1291,6 +1297,10 @@ pub struct AppBrandingConfigUpdateRequest {
     pub custom_css: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub upload_limit_message: Option<Option<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seo_title: Option<Option<String>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub seo_description: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub trusted_domains: Option<Vec<String>>,
 }

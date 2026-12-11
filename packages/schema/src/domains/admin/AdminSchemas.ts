@@ -713,6 +713,8 @@ const AppPublicConfigResponse = z.object({
 		premium_showcase_upload_url: z.string().nullable(),
 		custom_css: z.string().nullable(),
 		upload_limit_message: z.string().nullable(),
+		seo_title: z.string().nullable(),
+		seo_description: z.string().nullable(),
 		trusted_domains: z.array(z.string()),
 	}),
 	setup: z.object({
@@ -738,6 +740,10 @@ function isAbsoluteHttpUrl(value: string): boolean {
 }
 
 export const UPLOAD_LIMIT_MESSAGE_MAX_LENGTH = 500;
+
+export const SEO_TITLE_MAX_LENGTH = 120;
+
+export const SEO_DESCRIPTION_MAX_LENGTH = 320;
 
 export const TRUSTED_DOMAINS_MAX = 50;
 
@@ -852,6 +858,18 @@ const AppPublicConfigUpdateRequest = z.object({
 				.max(UPLOAD_LIMIT_MESSAGE_MAX_LENGTH)
 				.nullish()
 				.describe('Your own text in the message people see when a file is over the upload limit'),
+			seo_title: z
+				.string()
+				.trim()
+				.max(SEO_TITLE_MAX_LENGTH)
+				.nullish()
+				.describe('Page title for search engines and link previews, or empty to use the instance name'),
+			seo_description: z
+				.string()
+				.trim()
+				.max(SEO_DESCRIPTION_MAX_LENGTH)
+				.nullish()
+				.describe('Short summary of the instance for search results and link previews'),
 			trusted_domains: z
 				.array(z.string().max(255))
 				.max(TRUSTED_DOMAINS_MAX)

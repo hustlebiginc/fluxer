@@ -340,10 +340,20 @@ fn strip_link_preview_metadata(html: &str) -> String {
     replace_elements(html, r#"<meta name="description""#, ">", "")
 }
 
-fn link_preview_tags(product_name: &str, image_url: Option<&str>) -> String {
+fn link_preview_tags(
+    product_name: &str,
+    title: &str,
+    description: Option<&str>,
+    image_url: Option<&str>,
+) -> String {
     let mut tags = format!(
-        r#"<meta property="og:site_name" content="{product_name}"><meta property="og:title" content="{product_name}"><meta property="og:type" content="website">"#
+        r#"<meta property="og:site_name" content="{product_name}"><meta property="og:title" content="{title}"><meta property="og:type" content="website">"#
     );
+    if let Some(description) = description {
+        tags.push_str(&format!(
+            r#"<meta name="description" content="{description}"><meta property="og:description" content="{description}">"#
+        ));
+    }
     if let Some(image_url) = image_url {
         tags.push_str(&format!(
             r#"<meta property="og:image" content="{}">"#,
@@ -351,19 +361,38 @@ fn link_preview_tags(product_name: &str, image_url: Option<&str>) -> String {
         ));
     }
     tags.push_str(r#"<meta name="twitter:card" content="summary">"#);
+    if description.is_some() {
+        tags.push_str(&format!(r#"<meta name="twitter:title" content="{title}">"#));
+    }
+    if let Some(description) = description {
+        tags.push_str(&format!(
+            r#"<meta name="twitter:description" content="{description}">"#
+        ));
+    }
     tags
 }
 
 fn apply_instance_branding(mut html: String, branding: &BrandingSnapshot) -> String {
     if let Some(product_name) = &branding.product_name {
         let product_name = escape_html(product_name);
-        let preview = link_preview_tags(&product_name, branding.icon_url.as_deref());
+        let title = branding
+            .seo_title
+            .as_deref()
+            .map(escape_html)
+            .unwrap_or_else(|| product_name.clone());
+        let description = branding.seo_description.as_deref().map(escape_html);
+        let preview = link_preview_tags(
+            &product_name,
+            &title,
+            description.as_deref(),
+            branding.icon_url.as_deref(),
+        );
         html = html.replacen(HEAD_CLOSE_TAG, &format!("{preview}{HEAD_CLOSE_TAG}"), 1);
         html = replace_elements(
             &html,
             TITLE_START,
             TITLE_END,
-            &format!("{TITLE_START}>{product_name}{TITLE_END}"),
+            &format!("{TITLE_START}>{title}{TITLE_END}"),
         );
         html = replace_elements(
             &html,
@@ -860,6 +889,25 @@ mod tests {
             apply_instance_branding(html.to_owned(), &branding),
             format!(
                 r#"<head><title>A &amp; B&lt;/title&gt;&lt;script&gt;x()&lt;/script&gt;&quot;</title><meta name="apple-mobile-web-app-title" content="A &amp; B&lt;/title&gt;&lt;script&gt;x()&lt;/script&gt;&quot;"><link rel="icon" href="https://example.test/&quot;&gt;&lt;script&gt;x()&lt;/script&gt;"><link rel="apple-touch-icon" href="https://example.test/&quot;&gt;&lt;script&gt;x()&lt;/script&gt;"><meta property="og:site_name" content="A &amp; B&lt;/title&gt;&lt;script&gt;x()&lt;/script&gt;&quot;"><meta property="og:title" content="A &amp; B&lt;/title&gt;&lt;script&gt;x()&lt;/script&gt;&quot;"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">{}</head>"#,
+                saturation_preboot_tag()
+            )
+        );
+    }
+
+    #[test]
+    fn seo_title_and_description_fill_search_and_preview_tags() {
+        let html = r#"<head><title>Fluxer</title><meta name="description" content="old"></head>"#;
+        let branding = BrandingSnapshot {
+            product_name: Some(Arc::from("GritTime")),
+            seo_title: Some(Arc::from("GritTime: Culture & Money")),
+            seo_description: Some(Arc::from(r#"Say "WHAT?!""#)),
+            ..BrandingSnapshot::default()
+        };
+
+        assert_eq!(
+            apply_instance_branding(strip_link_preview_metadata(html), &branding),
+            format!(
+                r#"<head><title>GritTime: Culture &amp; Money</title><meta property="og:site_name" content="GritTime"><meta property="og:title" content="GritTime: Culture &amp; Money"><meta property="og:type" content="website"><meta name="description" content="Say &quot;WHAT?!&quot;"><meta property="og:description" content="Say &quot;WHAT?!&quot;"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="GritTime: Culture &amp; Money"><meta name="twitter:description" content="Say &quot;WHAT?!&quot;">{}</head>"#,
                 saturation_preboot_tag()
             )
         );

@@ -121,6 +121,14 @@ export const InstanceBrandingSchema = z
 			.describe(
 				'Optional Markdown a self-hosted instance shows when a file is over the upload limit, in place of the default note',
 			),
+		seo_title: z
+			.string()
+			.nullable()
+			.describe('Optional page title for search engines and link previews, in place of the product name'),
+		seo_description: z
+			.string()
+			.nullable()
+			.describe('Optional summary of the instance for search results and link previews'),
 		trusted_domains: z
 			.array(z.string())
 			.describe(

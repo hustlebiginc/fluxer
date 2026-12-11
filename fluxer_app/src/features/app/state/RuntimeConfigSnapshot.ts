@@ -560,6 +560,8 @@ function readAppPublic(value: unknown): InstanceAppPublic {
 				: null,
 			custom_css: readOptionalText(branding, 'custom_css'),
 			upload_limit_message: readOptionalText(branding, 'upload_limit_message'),
+			seo_title: readOptionalText(branding, 'seo_title'),
+			seo_description: readOptionalText(branding, 'seo_description'),
 			trusted_domains: Object.hasOwn(branding, 'trusted_domains')
 				? readStringArray(branding.trusted_domains, 'appPublic.branding.trusted_domains')
 				: [],

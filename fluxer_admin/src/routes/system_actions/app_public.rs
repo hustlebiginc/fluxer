@@ -7,7 +7,8 @@ use crate::{
     },
     middleware::flash::FlashData,
     templates::pages::instance_branding::{
-        CUSTOM_CSS_FIELD, TRUSTED_DOMAINS_FIELD, UPLOAD_LIMIT_MESSAGE_FIELD,
+        CUSTOM_CSS_FIELD, SEO_DESCRIPTION_FIELD, SEO_TITLE_FIELD, TRUSTED_DOMAINS_FIELD,
+        UPLOAD_LIMIT_MESSAGE_FIELD,
     },
     utils::{
         forms::{MultiValueForm, clean_string},
@@ -63,6 +64,12 @@ pub(super) fn build_app_public_update(
                 upload_limit_message: form
                     .contains_key(UPLOAD_LIMIT_MESSAGE_FIELD)
                     .then(|| form.clean(UPLOAD_LIMIT_MESSAGE_FIELD)),
+                seo_title: form
+                    .contains_key(SEO_TITLE_FIELD)
+                    .then(|| form.clean(SEO_TITLE_FIELD)),
+                seo_description: form
+                    .contains_key(SEO_DESCRIPTION_FIELD)
+                    .then(|| form.clean(SEO_DESCRIPTION_FIELD)),
                 trusted_domains: form
                     .contains_key(TRUSTED_DOMAINS_FIELD)
                     .then(|| form.list_values(TRUSTED_DOMAINS_FIELD)),

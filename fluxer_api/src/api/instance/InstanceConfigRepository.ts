@@ -605,6 +605,8 @@ function getDefaultAppPublicConfig(): InstanceAppPublicConfig {
 			premium_showcase_upload_url: null,
 			custom_css: null,
 			upload_limit_message: null,
+			seo_title: null,
+			seo_description: null,
 			trusted_domains: [],
 		},
 		setup: {
@@ -1161,6 +1163,8 @@ function buildAppPublicConfig(config: z.infer<typeof StoredInstanceAppPublicSche
 				branding.upload_limit_message,
 				defaults.branding.upload_limit_message,
 			),
+			seo_title: normalizeOptionalPublicString(branding.seo_title, defaults.branding.seo_title),
+			seo_description: normalizeOptionalPublicString(branding.seo_description, defaults.branding.seo_description),
 			trusted_domains: branding.trusted_domains ?? defaults.branding.trusted_domains,
 		},
 		setup: {

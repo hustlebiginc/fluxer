@@ -29,6 +29,8 @@ const CONNECT_ENDPOINTS: [&str; 7] = [
     "static_cdn",
 ];
 const PRODUCT_NAME: (&str, &str) = ("product_name", "FLUXER_APP_PRODUCT_NAME");
+const SEO_TITLE: (&str, &str) = ("seo_title", "FLUXER_APP_SEO_TITLE");
+const SEO_DESCRIPTION: (&str, &str) = ("seo_description", "FLUXER_APP_SEO_DESCRIPTION");
 const ICON_URL: (&str, &str) = ("icon_url", "FLUXER_APP_ICON_URL");
 const SIGN_IN_LOGOS: [(&str, &str); 3] = [
     ("logo_url", "FLUXER_APP_LOGO_URL"),
@@ -190,6 +192,8 @@ fn snapshot_from_fields(
                 .as_deref()
                 .is_some_and(|name| name != DEFAULT_PRODUCT_NAME),
         product_name: product_name.map(Into::into),
+        seo_title: non_empty(field(SEO_TITLE)).map(Into::into),
+        seo_description: non_empty(field(SEO_DESCRIPTION)).map(Into::into),
         icon_url: icon_url.as_deref().and_then(absolute_url).map(Into::into),
         favicon_url: favicon_url
             .as_deref()
@@ -284,6 +288,8 @@ pub struct BrandingSnapshot {
     pub instance_sources: InstanceCspSources,
     pub auth_card_narrow: bool,
     pub product_name: Option<Arc<str>>,
+    pub seo_title: Option<Arc<str>>,
+    pub seo_description: Option<Arc<str>>,
     pub icon_url: Option<Arc<str>>,
     pub favicon_url: Option<Arc<str>>,
     pub favicon_dark_url: Option<Arc<str>>,

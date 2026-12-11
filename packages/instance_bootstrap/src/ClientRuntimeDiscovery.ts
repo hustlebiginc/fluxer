@@ -175,6 +175,8 @@ function projectAppPublic(appPublic: InstanceDiscoveryDocument['appPublic']): In
 			premium_showcase_upload_url: value.branding.premium_showcase_upload_url ?? null,
 			custom_css: value.branding.custom_css ?? null,
 			upload_limit_message: value.branding.upload_limit_message ?? null,
+			seo_title: value.branding.seo_title ?? null,
+			seo_description: value.branding.seo_description ?? null,
 			trusted_domains: value.branding.trusted_domains ?? [],
 		},
 		setup: {

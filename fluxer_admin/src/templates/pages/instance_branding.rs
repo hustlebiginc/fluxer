@@ -17,6 +17,8 @@ use maud::{Markup, PreEscaped, html};
 
 pub const CUSTOM_CSS_FIELD: &str = "app_custom_css";
 pub const UPLOAD_LIMIT_MESSAGE_FIELD: &str = "app_upload_limit_message";
+pub const SEO_TITLE_FIELD: &str = "app_seo_title";
+pub const SEO_DESCRIPTION_FIELD: &str = "app_seo_description";
 pub const TRUSTED_DOMAINS_FIELD: &str = "app_trusted_domains";
 
 const FLUXER_LOGO_SVG: &str = include_str!("../../../static/fluxer-logo-color.svg");
@@ -151,6 +153,26 @@ pub(super) fn branding_section(
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
                             "Shows when someone picks a file over their upload limit, in place of \"This limit is configured by your instance administrator.\" Markdown links work. Up to 500 characters. Leave it empty to keep the default sentence."
+                        }
+                    }
+                    div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
+                        h3 class="text-sm font-semibold text-neutral-900" { "Search and link previews" }
+                        (text_input(
+                            SEO_TITLE_FIELD,
+                            "SEO title",
+                            app_public.branding.seo_title.as_deref().unwrap_or(""),
+                            "Fluxer: chat for friends and communities",
+                        ))
+                        (textarea_input(
+                            SEO_DESCRIPTION_FIELD,
+                            "SEO description",
+                            "A short summary of your instance.",
+                            app_public.branding.seo_description.as_deref().unwrap_or(""),
+                            3,
+                            false,
+                        ))
+                        p class="text-xs leading-5 text-neutral-500" {
+                            "Search engines and link previews in other apps show these. The title replaces the instance name in the browser tab before the app loads. Keep the title under 60 characters and the description under 160 so search results don't cut them off. Leave them empty to use only the instance name."
                         }
                     }
                     div class="flex flex-col gap-2 border-t border-neutral-200 pt-6" {
