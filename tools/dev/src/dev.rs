@@ -526,8 +526,15 @@ pub fn task_table() -> Result<BTreeMap<&'static str, DevTask>> {
             ),
             ("FLUXER_ADMIN_ENDPOINT".to_owned(), Some(admin_endpoint)),
             ("FLUXER_ADMIN_PORT".to_owned(), Some(ADMIN_PORT.to_string())),
+            // The admin calls the API server-side, so it goes through the dev
+            // proxy inside the container. The public URL can use another host
+            // port (FLUXER_DEV_PROXY_PORT) that is only mapped on the host.
             (
                 "FLUXER_API_ENDPOINT".to_owned(),
+                Some(format!("http://{LOOPBACK_HOST}:{DEV_PROXY_PORT}/api")),
+            ),
+            (
+                "FLUXER_API_PUBLIC_ENDPOINT".to_owned(),
                 Some(format!("{public_url}/api")),
             ),
             ("FLUXER_APP_ENDPOINT".to_owned(), Some(public_url.clone())),
